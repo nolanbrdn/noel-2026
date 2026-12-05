@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liste de Noël de Nolan — 2026</title>
+  <!-- Tailwind CSS via CDN (aucun build requis) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Polices Google Fonts : Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            ivory: '#FAF8F5',
+            bordeaux: {
+              50: '#FDF2F4',
+              100: '#FCE4E8',
+              200: '#F7C6CE',
+              600: '#9B1C2C',
+              700: '#821523',
+              800: '#69101C',
+              900: '#4F0B14',
+            },
+            sapin: {
+              50: '#EFF7F2',
+              100: '#D9EDE0',
+              200: '#B5DBC3',
+              600: '#1E5631',
+              700: '#174426',
+              800: '#11331D',
+            },
+            gold: {
+              50: '#FCF9EE',
+              100: '#F7EFD4',
+              200: '#EEDCA3',
+              500: '#C59B27',
+              600: '#A6801B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Masque la barre de défilement horizontale des filtres sur mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Texture subtile pour la bannière d'en-tête */
+    .header-pattern {
+      background-color: #9B1C2C;
+      background-image:
+        radial-gradient(rgba(197, 155, 39, 0.22) 1.25px, transparent 1.25px),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-stone-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== BARRE SUPÉRIEURE : SYNCHRO + ANTI-SPOILER ==================== -->
+  <div class="bg-bordeaux-900 text-stone-100 border-b border-gold-500/30">
+    <div class="max-w-5xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <!-- Indicateur temps réel Firestore -->
+      <div id="sync-indicator" class="inline-flex items-center gap-2 font-medium" aria-live="polite">
+        <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+        <span id="sync-label" class="text-amber-100">Connexion...</span>
+      </div>
+
+      <!-- Switch Mode Anti-Spoiler -->
+      <label for="anti-spoiler-toggle" class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+        <span class="text-stone-200 font-medium">Mode Anti-Spoiler</span>
+        <span class="relative inline-flex items-center">
+          <input type="checkbox" id="anti-spoiler-toggle" class="sr-only peer">
+          <span class="w-9 h-5 bg-bordeaux-700 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-gold-500 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sapin-600 border border-white/20"></span>
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <!-- ==================== BANDEAU D'ERREUR FIRESTORE (MASQUÉ PAR DÉFAUT) ==================== -->
+  <div id="firestore-error-banner" class="hidden bg-red-700 text-white px-4 py-3 text-sm font-medium shadow-md" role="alert">
+    <div class="max-w-5xl mx-auto flex items-center gap-2.5">
+      <svg class="w-5 h-5 flex-shrink-0 text-red-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+      </svg>
+      <span id="firestore-error-text">Erreur d'accès Firestore : vérifiez que les règles de sécurité sont bien publiées.</span>
+    </div>
+  </div>
+
+  <!-- ==================== EN-TÊTE PRINCIPAL ==================== -->
+  <header class="header-pattern text-white shadow-md relative">
+    <div class="max-w-5xl mx-auto px-4 py-7 sm:py-10 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bordeaux-900/55 border border-gold-500/40 text-gold-100 text-[11px] font-semibold uppercase tracking-widest mb-3">
+        <span>Noël 2026</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight text-white">
+        Liste de Noël de Nolan
+      </h1>
+
+      <p class="mt-2.5 text-sm sm:text-base text-bordeaux-100 max-w-2xl mx-auto leading-relaxed">
+        Cliquez sur un lien marchand pour commander au meilleur prix, puis réservez le cadeau en un clic pour éviter les doublons en famille.
+      </p>
+
+      <!-- Bouton Comment offrir ? -->
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <button id="btn-open-howto" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-stone-950 font-semibold text-sm shadow-sm transition active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span>Comment offrir ?</span>
+        </button>
+      </div>
+
+      <!-- Bannière info Anti-Spoiler active -->
+      <div id="anti-spoiler-banner" class="hidden mt-4 max-w-lg mx-auto rounded-xl bg-sapin-800/90 border border-sapin-200/30 px-4 py-2 text-xs text-sapin-100">
+        Mode Anti-Spoiler activé : les réservations, compteurs et prénoms sont masqués.
+      </div>
+    </div>
+    <div class="h-1 w-full bg-gradient-to-r from-gold-600 via-gold-500 to-gold-600"></div>
+  </header>
+
+  <!-- ==================== CONTENU PRINCIPAL ==================== -->
+  <main class="max-w-5xl mx-auto w-full px-4 py-6 flex-1 space-y-5">
+
+    <!-- Encadré Astuce frais de port (repliable) -->
+    <section class="bg-gold-50 border border-gold-200 rounded-2xl shadow-xs overflow-hidden">
+      <button id="btn-toggle-shipping" type="button" class="w-full px-4 py-3 flex items-center justify-between gap-3 text-left hover:bg-gold-100/60 transition" aria-expanded="true">
+        <div class="flex items-center gap-3">
+          <span class="flex items-center justify-center w-8 h-8 rounded-xl bg-gold-100 border border-gold-200 text-gold-600 flex-shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+            </svg>
+          </span>
+          <div>
+            <h2 class="text-sm font-bold text-stone-900">Astuce pour limiter les frais de port</h2>
+            <p class="text-xs text-stone-600">Regroupez les petits accessoires cuisine dans un seul colis</p>
+          </div>
+        </div>
+        <svg id="shipping-chevron" class="w-5 h-5 text-stone-500 transition-transform duration-200 rotate-180 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+      <div id="shipping-content" class="px-4 pb-3.5 pt-1 border-t border-gold-200/70 text-xs sm:text-sm text-stone-700 space-y-1.5">
+        <p><strong class="text-bordeaux-700">• Sur Cuisine Addict :</strong> possibilité de regrouper <em>Gant anti-coupure</em> + <em>Maryse Mastrad</em> + <em>Araignée Ø15 cm</em> dans 1 seul colis.</p>
+        <p><strong class="text-bordeaux-700">• Sur Meilleur du Chef :</strong> possibilité de regrouper <em>Balance Hendi</em> + <em>Gant Microplane</em> dans 1 seul colis.</p>
+      </div>
+    </section>
+
+    <!-- Barre d'outils : Compteur, Catégories, Disponible uniquement, Tri -->
+    <section class="bg-white border border-stone-200 rounded-2xl p-4 shadow-xs space-y-3.5">
+      <!-- Ligne 1 : Compteur + Filtre Disponibles + Tri -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Compteur en temps réel (masqué en Mode Anti-Spoiler) -->
+        <div id="counter-wrapper" class="flex items-center gap-3">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-sapin-50 border border-sapin-200 text-sapin-700 text-xs sm:text-sm font-semibold">
+            <svg class="w-4 h-4 text-sapin-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span id="reserved-counter">0 / 10 cadeaux réservés</span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <!-- Filtre rapide Disponibles uniquement (masqué en Mode Anti-Spoiler) -->
+          <label id="available-filter-wrapper" for="filter-available" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-stone-50 border border-stone-200 cursor-pointer select-none text-xs font-semibold text-stone-700 hover:bg-stone-100 transition">
+            <input type="checkbox" id="filter-available" class="w-4 h-4 rounded accent-sapin-600 cursor-pointer">
+            <span>Disponibles uniquement</span>
+          </label>
+
+          <!-- Sélecteur de tri -->
+          <div class="flex items-center gap-2 flex-1 sm:flex-none">
+            <label for="sort-select" class="text-xs font-medium text-stone-500 whitespace-nowrap">Tri :</label>
+            <select id="sort-select" class="w-full sm:w-auto py-2 pl-3 pr-8 text-xs sm:text-sm font-medium bg-stone-50 border border-stone-200 rounded-xl text-stone-800 focus:outline-none focus:ring-2 focus:ring-bordeaux-600/25 focus:border-bordeaux-600">
+              <option value="default">Ordre conseillé</option>
+              <option value="price-asc">Prix croissant</option>
+              <option value="price-desc">Prix décroissant</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ligne 2 : Pilules de catégories -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2 border-t border-stone-100" id="category-pills">
+        <!-- Généré dynamiquement par JS -->
+      </div>
+    </section>
+
+    <!-- Grille des cartes cadeaux -->
+    <section id="gifts-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5" aria-live="polite">
+      <!-- Généré dynamiquement par JS -->
+    </section>
+
+    <!-- État vide si le filtre ne renvoie aucun cadeau -->
+    <div id="empty-state" class="hidden text-center py-12 px-4 bg-white rounded-2xl border border-stone-200">
+      <p class="text-stone-700 font-semibold text-base">Aucun cadeau à afficher avec ces filtres.</p>
+      <p class="text-stone-500 text-xs mt-1">Essayez d'afficher toutes les catégories ou de désactiver « Disponibles uniquement ».</p>
+      <button id="btn-reset-filters" type="button" class="mt-4 px-4 py-2 rounded-xl bg-bordeaux-600 hover:bg-bordeaux-700 text-white text-xs font-semibold transition">
+        Réinitialiser les filtres
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ==================== PIED DE PAGE ==================== -->
+  <footer class="mt-8 py-5 border-t border-stone-200 bg-white text-center text-xs text-stone-500 px-4">
+    <p>Liste de Noël de Nolan — 2026 • Synchronisation en direct via Firebase Firestore</p>
+  </footer>
+
+  <!-- ==================== MODALE 1 : COMMENT OFFRIR ? ==================== -->
+  <div id="modal-howto" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/60 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="howto-title">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-stone-200 overflow-hidden">
+      <div class="bg-bordeaux-600 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="howto-title" class="font-serif text-xl font-bold">Comment offrir un cadeau ?</h3>
+        <button type="button" data-close-modal="modal-howto" class="p-1.5 rounded-lg hover:bg-bordeaux-700 transition" aria-label="Fermer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4 text-sm text-stone-700">
+        <div class="flex items-start gap-3">
+          <span class="flex-shrink-0 w-7 h-7 rounded-full bg-bordeaux-50 border border-bordeaux-200 text-bordeaux-700 font-bold text-xs flex items-center justify-center">1</span>
+          <p><strong class="text-stone-900">Choisissez et vérifiez :</strong> parcourez les idées et lisez l'encadré jaune <em>Point de vigilance</em> lorsqu'il est présent pour éviter toute erreur de modèle ou de dimensions.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="flex-shrink-0 w-7 h-7 rounded-full bg-bordeaux-50 border border-bordeaux-200 text-bordeaux-700 font-bold text-xs flex items-center justify-center">2</span>
+          <p><strong class="text-stone-900">Commandez via un lien direct :</strong> les boutons ouvrent directement les marchands et comparateurs au meilleur prix (en pensant aux regroupements de colis si besoin).</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="flex-shrink-0 w-7 h-7 rounded-full bg-bordeaux-50 border border-bordeaux-200 text-bordeaux-700 font-bold text-xs flex items-center justify-center">3</span>
+          <p><strong class="text-stone-900">Réservez en un clic :</strong> cliquez sur <em>« Je réserve ce cadeau »</em>, entrez votre prénom (et un code PIN optionnel pour pouvoir annuler plus tard). Le reste de la famille le verra immédiatement !</p>
+        </div>
+        <button type="button" data-close-modal="modal-howto" class="w-full py-2.5 rounded-xl bg-bordeaux-600 hover:bg-bordeaux-700 text-white font-semibold text-sm transition">
+          C'est compris
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE 2 : RÉSERVER UN CADEAU ==================== -->
+  <div id="modal-reserve" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/60 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="reserve-title">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-stone-200 overflow-hidden">
+      <div class="bg-sapin-600 text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="reserve-title" class="font-serif text-lg font-bold">Réserver ce cadeau</h3>
+          <p id="reserve-gift-label" class="text-xs text-sapin-100 truncate mt-0.5"></p>
+        </div>
+        <button type="button" data-close-modal="modal-reserve" class="p-1.5 rounded-lg hover:bg-sapin-700 transition flex-shrink-0" aria-label="Fermer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="form-reserve" class="p-5 space-y-4">
+        <input type="hidden" id="reserve-gift-id">
+
+        <div>
+          <label for="reserve-by-input" class="block text-sm font-semibold text-stone-800 mb-1">
+            Votre prénom <span class="text-bordeaux-600">*</span>
+          </label>
+          <input id="reserve-by-input" type="text" required maxlength="40" placeholder="Ex : Maman, Papa, Lucie, Mamie..." class="w-full px-3.5 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-sapin-600/30 focus:border-sapin-600">
+        </div>
+
+        <div>
+          <label for="reserve-pin-input" class="block text-sm font-semibold text-stone-800 mb-1">
+            Code PIN d'annulation <span class="text-stone-400 font-normal">(facultatif, max 10 car.)</span>
+          </label>
+          <input id="reserve-pin-input" type="text" maxlength="10" placeholder="Ex : 1234 (évite les annulations par erreur)" class="w-full px-3.5 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-sapin-600/30 focus:border-sapin-600">
+          <p class="mt-1 text-[11px] text-stone-500">Si vous renseignez un code, il sera demandé pour libérer ce cadeau.</p>
+        </div>
+
+        <p id="reserve-error-msg" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <button type="button" data-close-modal="modal-reserve" class="flex-1 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-sm transition">
+            Annuler
+          </button>
+          <button id="btn-confirm-reserve" type="submit" class="flex-[1.6] py-2.5 rounded-xl bg-sapin-600 hover:bg-sapin-700 text-white font-semibold text-sm shadow-sm transition active:scale-[0.99] disabled:opacity-60">
+            Confirmer la réservation
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE 3 : ANNULER UNE RÉSERVATION ==================== -->
+  <div id="modal-cancel" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-950/60 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-stone-200 overflow-hidden">
+      <div class="bg-bordeaux-600 text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 id="cancel-title" class="font-serif text-lg font-bold">Annuler la réservation</h3>
+          <p id="cancel-gift-label" class="text-xs text-bordeaux-100 truncate mt-0.5"></p>
+        </div>
+        <button type="button" data-close-modal="modal-cancel" class="p-1.5 rounded-lg hover:bg-bordeaux-700 transition flex-shrink-0" aria-label="Fermer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="form-cancel" class="p-5 space-y-4">
+        <input type="hidden" id="cancel-gift-id">
+
+        <p id="cancel-info-text" class="text-sm text-stone-700 leading-relaxed"></p>
+
+        <!-- Champ PIN affiché uniquement si le document possède un code PIN non vide -->
+        <div id="cancel-pin-wrapper" class="hidden">
+          <label for="cancel-pin-input" class="block text-sm font-semibold text-stone-800 mb-1">
+            Saisissez le code PIN de réservation <span class="text-bordeaux-600">*</span>
+          </label>
+          <input id="cancel-pin-input" type="text" maxlength="10" autocomplete="off" placeholder="Code PIN choisi lors de la réservation" class="w-full px-3.5 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-bordeaux-600/30 focus:border-bordeaux-600">
+        </div>
+
+        <p id="cancel-error-msg" class="hidden text-xs font-medium text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+        <div class="flex items-center gap-2.5 pt-1">
+          <button type="button" data-close-modal="modal-cancel" class="flex-1 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-sm transition">
+            Conserver
+          </button>
+          <button id="btn-confirm-cancel" type="submit" class="flex-[1.5] py-2.5 rounded-xl bg-bordeaux-600 hover:bg-bordeaux-700 text-white font-semibold text-sm shadow-sm transition active:scale-[0.99] disabled:opacity-60">
+            Libérer ce cadeau
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== NOTIFICATION TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-stone-900 text-white text-xs sm:text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3 whitespace-nowrap max-w-[92vw] truncate">
+    Notification
+  </div>
+
+  <!-- ==================== LOGIQUE APPLICATIVE + FIREBASE FIRESTORE v11 ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import { getFirestore, collection, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONFIGURATION FIREBASE FIRESTORE (EN DUR, SANS AUTH)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyBfuwiXqVWzunCroy-y34vH0U3By2dVvgc",
+      authDomain: "liste-de-cadeau-nolan.firebaseapp.com",
+      projectId: "liste-de-cadeau-nolan",
+      storageBucket: "liste-de-cadeau-nolan.firebasestorage.app",
+      messagingSenderId: "826707737421",
+      appId: "1:826707737421:web:7affe542fb206480831504"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const RESERVATIONS_COLLECTION = "reservations";
+
+    // =========================================================================
+    // 2. DONNÉES EXACTES DES 10 CADEAUX (41 LIENS MARCHANDS INCLUS)
+    // =========================================================================
+    const GIFTS = [
+      {
+        id: "parfum-bois-imperial",
+        order: 1,
+        category: "Parfum",
+        minPrice: 94,
+        priceDisplay: "94 €",
+        icon: "perfume",
+        title: "Essential Parfums — Bois Impérial (100 ml)",
+        description: "Eau de Parfum rechargeable 100 ml. Prix fixe chez tous les revendeurs agréés.",
+        links: [
+          { label: "Essential Parfums (Officiel — 94 €)", url: "https://www.essentialparfums.com/collections/bois-imperial" },
+          { label: "Jovoy Paris (94 €)", url: "https://www.jovoyparis.com/fr/parfums-boises/6985-bois-imperial.html" },
+          { label: "Printemps (Collection)", url: "https://www.printemps.com/fr/fr/essential-parfums-beaute" }
+        ]
+      },
+      {
+        id: "philips-hue-e27",
+        order: 2,
+        category: "Maison & Tech",
+        minPrice: 112,
+        priceDisplay: "~112 € ou ~160 € (kit)",
+        icon: "bulb",
+        title: "Ampoules connectées Philips Hue couleur (E27 1100 lm — 8,1 W)",
+        description: "Compatibles Bluetooth (aucun souci avec le Wi-Fi de l'appart) et durables sur le long terme.",
+        options: [
+          "Option 1 — Simple (~112 €) : Pack de 2 ampoules White & Color Ambiance E27 1100 lm (réf. 8720169365735, 89,99 € en promo sur Philips Hue) + 1 télécommande Hue Dimmer Switch V2 (réf. 8719514274617, ~22 €).",
+          "Option 2 — Kit complet (réf. 8720169374508, rentable si promo ~159,99 € au lieu de 249,99 €) : 3 ampoules E27 1100 lm + télécommande + Bridge Pro. Vous pouvez revendre neuf sur Leboncoin le Bridge Pro (~55–65 €) dont je n'ai pas besoin pour l'instant (voire la 3e ampoule ~30 €), ramenant le coût réel autour de 65–95 €."
+        ],
+        vigilance: "Bien vérifier les références exactes (8720169365735 / 8720169374508) ou la mention 8,1 W / Classe D sur la boîte. Éviter les anciens modèles et les packs « Essential » (806 lm / Classe F / ancien Bridge v2).",
+        links: [
+          { label: "Pack x2 — Philips Hue (89,99 €)", url: "https://www.philips-hue.com/fr-fr/p/hue-white-and-color-ambiance-a60-ampoule-connectee-e27-1100/8720169365735" },
+          { label: "Pack x2 — Fnac (109,99 €)", url: "https://www.fnac.com/Pack-de-2-Ampoules-connectees-Philips-Hue-E27-ambiance-Blanc-et-couleur/a21890211/w-4" },
+          { label: "Pack x2 — Comparateur Dodeal", url: "https://dodeal.fr/product/ampoule-led-connectee-e27-white-color-ambiance-pack-de-2-auchan-8720169365735" },
+          { label: "Télécommande V2 — Philips Hue (21,99 €)", url: "https://www.philips-hue.com/fr-fr/p/hue-hue-dimmer-switch-modele-le-plus-recent/8719514274617" },
+          { label: "Télécommande V2 — Fnac (21,99 €)", url: "https://www.fnac.com/Interrupteur-intelligent-de-lumiere-Philips-Hue-Dimmer-Switch-Blanc/a15644915/w-4" },
+          { label: "Télécommande V2 — Comparateur Prix.net", url: "https://www.prix.net/produits/philips-hue-dimmer-switch-modele-le-plus-recent--8719514274617-223.html" },
+          { label: "Option 2 Kit — Auchan / Boulanger", url: "https://www.auchan.fr/philips-hue-pack-3-e27-white-color-ambiance-pont-tlc/pr-d55e670b-af80-4599-8451-8f5f4fed3781" },
+          { label: "Option 2 Kit — Philips Hue (Réf.)", url: "https://www.philips-hue.com/fr-fr/p/hue-white-and-color-ambiance-kit-de-demarrage-trois-ampoules-connectees-e27-dimmer-switch-hue-bridge-pro/8720169374508" }
+        ]
+      },
+      {
+        id: "cocotte-fonte",
+        order: 3,
+        category: "Cuisine",
+        minPrice: 60,
+        priceDisplay: "60 € à 220 € (3 budgets)",
+        icon: "cocotte",
+        title: "Cocotte en fonte émaillée ronde (Ø22–24 cm)",
+        description: "Remplace le four (absent en appart) pour les cuissons longues, les gros volumes et les sauces acides. Durée de vie illimitée.",
+        options: [
+          "Option Haute (BIFL) : Staub Cocotte ronde Ø24 cm (~170–220 € neuf, ou 50–100 € d'occasion si l'émail intérieur est parfaitement lisse).",
+          "Option Milieu de gamme : Chasseur Cocotte ronde Ø24 cm (~118–150 €, fabrication française).",
+          "Option Budget : Ikea Vardagen Faitout 5 L Noir mat (69,99 €, rond Ø22 cm, 5,12 kg — à privilégier pour induction) ou Cocotte 4 L Jaune clair (59,99 €, attention format ovale 26x21 cm)."
+        ],
+        vigilance: "Vraie fonte traditionnelle lourde (~4,5–5 kg) uniquement : éviter la fonte d'aluminium légère (~1,5 kg type Cookut) et les revêtements antiadhésifs. Format ROND Ø22–24 cm (plaque induction). Bouton de couvercle en métal (inox/laiton, pas de plastique/bakélite ; vérifier selon coloris sur la Chasseur).",
+        links: [
+          { label: "Staub Ø24 — Comparateur idealo (dès ~170 €)", url: "https://www.idealo.fr/prix/684835/staub-cocotte-ronde-24-cm.html" },
+          { label: "Staub Ø24 — Zwilling / Staub Officiel", url: "https://www.zwilling.com/fr/staub-la-cocotte-cocotte-24-cm-ronde-noir-mat-fonte-40500-241-0/40500-241-0.html" },
+          { label: "Chasseur Ø24 — Comparateur idealo (dès ~118 €)", url: "https://www.idealo.fr/prix/201253097/chasseur-cocotte-ronde-24-cm.html" },
+          { label: "Chasseur Ø24 — E.Leclerc (Noir Sublime)", url: "https://www.e.leclerc/fp/cocotte-ronde-en-fonte-emaillee-24cm-noire-sublime-puc472401-chasseur-3244334724011?offerId=18723088" },
+          { label: "Chasseur Ø24 — Carrefour (Noir Sublime)", url: "https://www.carrefour.fr/p/chasseur-noir-cocotte-ronde-24-cm-chasseur-puc472401-3244334724011" },
+          { label: "Chasseur Ø24 — Mathon (Noir mat)", url: "https://www.mathon.fr/products/cocotte-ronde-24-cm-noir-mat-chasseur" },
+          { label: "Ikea Vardagen 5 L Rond Ø22 (69,99 € — conseillé)", url: "https://www.ikea.com/fr/fr/p/vardagen-faitout-avec-couvercle-fonte-emaillee-mat-noir-80560667/" },
+          { label: "Ikea Vardagen 4 L Ovale (59,99 €)", url: "https://www.ikea.com/fr/fr/p/vardagen-cocotte-fonte-emaillee-jaune-clair-60631393/" }
+        ]
+      },
+      {
+        id: "mandoline-benriner",
+        order: 4,
+        category: "Cuisine",
+        minPrice: 51,
+        priceDisplay: "~50 – 60 €",
+        icon: "mandoline",
+        title: "Mandoline Japonaise Benriner Standard 64 mm",
+        description: "Réf. 641110 / Pro No 64. Lame en acier japonais ultra-affûtée, réglage d'épaisseur continu par molette (pas de crans approximatifs), format compact idéal en studio.",
+        links: [
+          { label: "Comparateur idealo (dès ~51 €)", url: "https://www.idealo.fr/prix/201489334/benriner-mandoline-japonaise-pro-no-64.html" },
+          { label: "Knivesandtools (58,99 €)", url: "https://www.knivesandtools.fr/fr/pt/-benriner-mandoline-641110.htm" }
+        ]
+      },
+      {
+        id: "gant-anti-coupure",
+        order: 5,
+        category: "Cuisine",
+        minPrice: 14,
+        priceDisplay: "~14 €",
+        icon: "glove",
+        title: "Gant anti-coupure textile (Microplane ou Mastrad Pro)",
+        description: "Indispensable pour utiliser la mandoline Benriner en toute sécurité. Regroupable chez Cuisine Addict ou Meilleur du Chef.",
+        vigilance: "Prendre un gant textile anti-coupure (ne pas acheter de cotte de maille en acier à >150 €).",
+        links: [
+          { label: "Microplane — Meilleur du Chef (13,90 €)", url: "https://www.meilleurduchef.com/fr/achat/cuisine/ustensile/gant/mic-gant-anti-coupure-microplane.html" },
+          { label: "Microplane — Cuisine Addict", url: "https://www.cuisineaddict.com/achat-gant-anti-coupure-microplane-35743.htm" },
+          { label: "Mastrad Pro — Cuisine Addict", url: "https://www.cuisineaddict.com/achat-gant-anti-coupure-pro-taille-unique-mastrad-21603.htm" }
+        ]
+      },
+      {
+        id: "thermometre-sonde",
+        order: 6,
+        category: "Cuisine",
+        minPrice: 22,
+        priceDisplay: "~22 – 25 €",
+        icon: "thermometer",
+        title: "Thermomètre à sonde instantanée",
+        description: "Modèles recommandés : ThermoPro TP03H (IPX6) ou Inkbird IHT-1P (rechargeable en USB, étanche IPX5).",
+        vigilance: "Sonde rabattable et temps de lecture rapide (3 secondes max). Éviter les thermomètres basiques à lecture lente (10 secondes).",
+        links: [
+          { label: "ThermoPro TP03H — Leroy Merlin", url: "https://www.leroymerlin.fr/produits/tp03h-thermometre-a-viande-avec-etancheite-ipx6-thermometre-alimentaire-sonde-de-temperature-alimentaire-pliable-avec-retroeclairage-lcd-fonction-d-75021919.html" },
+          { label: "Inkbird IHT-1P (USB) — ManoMano", url: "https://www.manomano.fr/p/thermometre-cuisine-inkbird-iht-1psonde-rechargeablethermometre-de-cuisson-lcdetanche-ipx53s-lecture-instantanee-50-300-c-92538588" },
+          { label: "Inkbird IHT-1P (USB) — Joybuy", url: "https://www.joybuy.fr/dp/inkbird-digital-meat-thermometer-iht1p-usb/100038335377266" }
+        ]
+      },
+      {
+        id: "balance-precision",
+        order: 7,
+        category: "Cuisine",
+        minPrice: 19,
+        priceDisplay: "~19 – 25 €",
+        icon: "scale",
+        title: "Balance de cuisine haute précision (0,1 g / 3 kg)",
+        description: "Modèle Hendi 3 kg / 0,1 g (réf. 580011, regroupable sur Meilleur du Chef) ou modèles à plateau inox étanche IP67.",
+        vigilance: "Impérativement précision 0,1 g (sel, levure, café, épices) et capacité minimum 3 kg.",
+        links: [
+          { label: "Hendi 3 kg / 0,1 g — Meilleur du Chef (23,90 €)", url: "https://www.meilleurduchef.com/fr/achat/cuisine/ustensile/balance-cuisine/hen-balance-cuisine-haute-precision.html" },
+          { label: "Balance 3 kg / 0,1 g inox — E.Leclerc (18,99 €)", url: "https://www.e.leclerc/fp/balance-de-cuisine-numerique-3-kg-0-1-g-7314280226610" },
+          { label: "Balance 3 kg / 0,1 g étanche IP67 — E.Leclerc", url: "https://www.e.leclerc/fp/balance-de-cuisine-electronique-3kg-0-1g-ip67-etanche-grand-plateau-inox-multi-unites-avec-plateau-e-7314281597160" }
+        ]
+      },
+      {
+        id: "pince-oxo",
+        order: 8,
+        category: "Cuisine",
+        minPrice: 20,
+        priceDisplay: "~20 €",
+        icon: "tongs",
+        title: "Pince de cuisine verrouillable OXO Good Grips",
+        description: "Pince robuste avec mécanisme de verrouillage une main.",
+        options: [
+          "Choix A (recommandé) : Inox + embouts silicone 30 cm (réf. OX1101980, tenue 310 °C) — zéro risque de rayer les poêles antiadhésives ou l'émail de la cocotte.",
+          "Choix B : Set de 2 pinces tout inox (18 et 22 cm) — pour usage prioritaire sur fonte brute (à tenir loin de l'antiadhésif)."
+        ],
+        links: [
+          { label: "Choix A (Silicone 30 cm) — Cuisin'Store", url: "https://www.cuisinstore.com/oxo-pince-de-service-inox-et-silicone-oxo-30-cml-unite-30-cm-opt16917.html" },
+          { label: "Choix A (Silicone 30 cm) — OXO Shop (20,90 €)", url: "https://www.oxo-shop.fr/pince-de-service-acier-et-silicone-30-cm-625.html" },
+          { label: "Choix B (Set 2 pinces tout inox) — Cuisin'Store (19,90 €)", url: "https://www.cuisinstore.com/oxo-set-2-pinces-de-service-inox-oxole-set-opt20862.html" }
+        ]
+      },
+      {
+        id: "maryse-silicone",
+        order: 9,
+        category: "Cuisine",
+        minPrice: 5,
+        priceDisplay: "~5 – 15 €",
+        icon: "spatula",
+        title: "Maryse en silicone monobloc haute température",
+        description: "Spatule hygiénique et increvable. Regroupable chez Cuisine Addict avec le gant et l'araignée.",
+        vigilance: "Impérativement monobloc (une seule pièce moulée, sans raccord entre manche et tête qui casse ou stocke l'eau) et résistante à 250–260 °C.",
+        links: [
+          { label: "Eurolam-Thiers 260 °C (4,90 €)", url: "https://eurolam-thiers.com/maryse-haute-temperature-noire" },
+          { label: "Mastrad Monobloc Vert 300 °C — Cuisine Addict (7,70 €)", url: "https://www.cuisineaddict.com/achat-spatule-en-silicone-monobloc-vert-mastrad-5078.htm" },
+          { label: "Mastrad Monobloc Rouge 300 °C — Cuisine Addict (10,99 €)", url: "https://www.cuisineaddict.com/achat-spatule-en-silicone-monobloc-rouge-mastrad-5076.htm" },
+          { label: "Déglon Stop Glisse 25 cm — La Bovida (~9,90 € TTC)", url: "https://www.labovida.com/p/40857" },
+          { label: "Déglon Stop Glisse 35 cm — La Bovida (~15,54 € TTC)", url: "https://www.labovida.com/p/40855" }
+        ]
+      },
+      {
+        id: "araignee-inox",
+        order: 10,
+        category: "Cuisine",
+        minPrice: 13,
+        priceDisplay: "~13 – 14 €",
+        icon: "spider",
+        title: "Araignée de cuisine en inox filaire (Ø14 à 16 cm)",
+        description: "Modèles professionnels Mallard Ferrière (Ø15 cm, regroupable chez Cuisine Addict) ou Tellier (Ø14 / Ø16 cm).",
+        vigilance: "Modèle filaire (« toile » en inox) et diamètre 14 à 16 cm maximum (au-delà de 18 cm, ne rentre plus confortablement dans des casseroles standard).",
+        links: [
+          { label: "Mallard Ferrière Ø15 cm — Cuisine Addict (13,59 €)", url: "https://www.cuisineaddict.com/achat-araignee-de-cuisine-inox-o-15-cm-mallard-ferriere-6198.htm" },
+          { label: "Tellier Ø14 cm — Apicius Shop (13,08 €)", url: "https://www.apicius-shop.com/p/ecumoire-araignee-toile-en-inox-d-un-diametre-de-14-cm-telws14n.html" },
+          { label: "Tellier Ø16 cm — Apicius Shop (13,38 €)", url: "https://www.apicius-shop.com/p/ecumoire-araignee-toile-en-inox-d-un-diametre-de-16-cm-telnc1011660.html" }
+        ]
+      }
+    ];
+
+    const CATEGORIES = ["Tous", "Parfum", "Maison & Tech", "Cuisine"];
+
+    // =========================================================================
+    // 3. ICÔNES SVG VECTORIELLES (ZÉRO IMAGE EXTERNE CASSABLE)
+    // =========================================================================
+    function getGiftIcon(name) {
+      const icons = {
+        perfume: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 3h6v3H9V3zm1 3v2h4V6m-6 2h8a2 2 0 012 2v9a2 2 0 01-2 2H8a2 2 0 01-2-2v-9a2 2 0 012-2zm2 5h4"/></svg>`,
+        bulb: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>`,
+        cocotte: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 11h16M5 11v6a3 3 0 003 3h8a3 3 0 003-3v-6M2 11h2m16 0h2M7 11a5 5 0 0110 0M11 5h2v1h-2V5z"/></svg>`,
+        mandoline: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16v12H4V6zm0 6h16M8 10l8 4"/></svg>`,
+        glove: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 11.5V6a1.5 1.5 0 013 0v4m0-4.5a1.5 1.5 0 013 0V10m0-3.5a1.5 1.5 0 013 0V11m0-2.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-2a6 6 0 01-6-6v-3.5a1.5 1.5 0 013 0z"/></svg>`,
+        thermometer: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0zM11.5 17a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>`,
+        scale: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7h16M6 7v11a2 2 0 002 2h8a2 2 0 002-2V7M9 13h6m-3-2v4"/></svg>`,
+        tongs: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 19L19 5M9 19l10-10M5 15L15 5"/></svg>`,
+        spatula: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 19v-7m0 0l-4-2V5a1 1 0 011-1h6a1 1 0 011 1v5l-4 2z"/></svg>`,
+        spider: `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 0v10M8.5 7h7M12 3.5v7"/></svg>`
+      };
+      return icons[name] || icons.cocotte;
+    }
+
+    // =========================================================================
+    // 4. ÉTAT APPLICATIF & DÉTECTION URL ANTI-SPOILER
+    // =========================================================================
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialAntiSpoiler = urlParams.get("nolan") === "1" || urlParams.get("spoiler") === "off";
+
+    const state = {
+      reservations: {}, // { [cadeauId]: { reserved: boolean, by: string, pin: string, updatedAt: string } }
+      antiSpoiler: initialAntiSpoiler,
+      category: "Tous",
+      onlyAvailable: false,
+      sort: "default"
+    };
+
+    // =========================================================================
+    // 5. UTILITAIRES SÉCURITÉ HTML & NOTIFICATIONS
+    // =========================================================================
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return "";
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+    }
+
+    let toastTimeout = null;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.remove("opacity-0", "translate-y-3", "pointer-events-none");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3", "pointer-events-none");
+      }, 3200);
+    }
+
+    function setSyncStatus(status, customErrorMessage = "") {
+      const dot = document.getElementById("sync-dot");
+      const label = document.getElementById("sync-label");
+      const errorBanner = document.getElementById("firestore-error-banner");
+      const errorText = document.getElementById("firestore-error-text");
+
+      if (status === "connected") {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400";
+        label.className = "text-emerald-100";
+        label.textContent = "Synchronisé en direct";
+        errorBanner.classList.add("hidden");
+      } else if (status === "connecting") {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse";
+        label.className = "text-amber-100";
+        label.textContent = "Connexion...";
+        errorBanner.classList.add("hidden");
+      } else if (status === "error") {
+        dot.className = "w-2.5 h-2.5 rounded-full bg-red-500";
+        label.className = "text-red-200";
+        label.textContent = "Erreur de synchronisation";
+        errorText.textContent = customErrorMessage || "Erreur d'accès Firestore : vérifiez que les règles de sécurité sont bien publiées.";
+        errorBanner.classList.remove("hidden");
+      }
+    }
+
+    function isGiftReserved(giftId) {
+      const entry = state.reservations[giftId];
+      return Boolean(entry && entry.reserved === true);
+    }
+
+    // =========================================================================
+    // 6. ÉCOUTE TEMPS RÉEL FIRESTORE (onSnapshot)
+    // =========================================================================
+    function startRealtimeSync() {
+      setSyncStatus("connecting");
+      try {
+        onSnapshot(
+          collection(db, RESERVATIONS_COLLECTION),
+          (snapshot) => {
+            const nextMap = {};
+            snapshot.forEach((docSnap) => {
+              nextMap[docSnap.id] = docSnap.data();
+            });
+            state.reservations = nextMap;
+            setSyncStatus("connected");
+            renderAll();
+          },
+          (error) => {
+            console.error("Erreur onSnapshot Firestore :", error);
+            if (error && error.code === "permission-denied") {
+              setSyncStatus("error", "Erreur d'accès Firestore : vérifiez que les règles de sécurité sont bien publiées.");
+            } else {
+              setSyncStatus("error", "Impossible de se connecter à Firestore (" + (error?.code || "erreur réseau") + ").");
+            }
+          }
+        );
+      } catch (err) {
+        console.error("Erreur d'initialisation Firestore :", err);
+        setSyncStatus("error", "Erreur d'accès Firestore : vérifiez que les règles de sécurité sont bien publiées.");
+      }
+    }
+
+    // =========================================================================
+    // 7. OPÉRATIONS D'ÉCRITURE FIRESTORE (SCHÉMA STRICT, SANS deleteDoc)
+    // =========================================================================
+    async function reserveGiftInFirestore(cadeauId, prenom, pin) {
+      await setDoc(doc(db, RESERVATIONS_COLLECTION, cadeauId), {
+        reserved: true,
+        by: prenom.trim().slice(0, 40),
+        pin: pin.trim().slice(0, 10),
+        updatedAt: new Date().toISOString()
+      });
+    }
+
+    async function cancelGiftInFirestore(cadeauId) {
+      await setDoc(doc(db, RESERVATIONS_COLLECTION, cadeauId), {
+        reserved: false,
+        by: "",
+        pin: "",
+        updatedAt: new Date().toISOString()
+      });
+    }
+
+    // =========================================================================
+    // 8. RENDU DE L'INTERFACE
+    // =========================================================================
+    function renderAntiSpoilerUI() {
+      const toggle = document.getElementById("anti-spoiler-toggle");
+      const banner = document.getElementById("anti-spoiler-banner");
+      const counterWrapper = document.getElementById("counter-wrapper");
+      const availableWrapper = document.getElementById("available-filter-wrapper");
+
+      toggle.checked = state.antiSpoiler;
+      banner.classList.toggle("hidden", !state.antiSpoiler);
+      counterWrapper.classList.toggle("hidden", state.antiSpoiler);
+      availableWrapper.classList.toggle("hidden", state.antiSpoiler);
+    }
+
+    function renderCounter() {
+      const total = GIFTS.length;
+      const reservedCount = GIFTS.filter((g) => isGiftReserved(g.id)).length;
+      document.getElementById("reserved-counter").textContent = `${reservedCount} / ${total} cadeaux réservés`;
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById("category-pills");
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = state.category === cat;
+        const classes = isActive
+          ? "bg-bordeaux-600 text-white border-bordeaux-600 shadow-xs"
+          : "bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100";
+        return `<button type="button" data-category="${escapeHTML(cat)}" class="cat-pill whitespace-nowrap px-3.5 py-1.5 rounded-full border text-xs font-semibold transition ${classes}">${escapeHTML(cat)}</button>`;
+      }).join("");
+
+      container.querySelectorAll(".cat-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.category;
+          renderCategoryPills();
+          renderGifts();
+        });
+      });
+    }
+
+    function renderGifts() {
+      const grid = document.getElementById("gifts-grid");
+      const emptyState = document.getElementById("empty-state");
+
+      // Filtrage
+      const filtered = GIFTS.filter((gift) => {
+        if (state.category !== "Tous" && gift.category !== state.category) {
+          return false;
+        }
+        // En mode Anti-Spoiler, on ne masque JAMAIS les cadeaux réservés pour ne rien révéler
+        if (!state.antiSpoiler && state.onlyAvailable && isGiftReserved(gift.id)) {
+          return false;
+        }
+        return true;
+      });
+
+      // Tri
+      filtered.sort((a, b) => {
+        if (state.sort === "price-asc") return a.minPrice - b.minPrice || a.order - b.order;
+        if (state.sort === "price-desc") return b.minPrice - a.minPrice || a.order - b.order;
+        return a.order - b.order;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered.map((gift) => {
+        const resData = state.reservations[gift.id];
+        const reserved = !state.antiSpoiler && isGiftReserved(gift.id);
+
+        // Bloc options détaillées
+        const optionsHtml = gift.options ? `
+          <div class="rounded-xl bg-stone-50 border border-stone-200/90 p-3 space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-bordeaux-700">Options disponibles</p>
+            <ul class="space-y-1.5 text-xs text-stone-700 leading-relaxed">
+              ${gift.options.map((opt) => `<li class="flex items-start gap-1.5"><span class="text-bordeaux-600 font-bold">•</span><span>${escapeHTML(opt)}</span></li>`).join("")}
+            </ul>
+          </div>
+        ` : "";
+
+        // Encadré Point de vigilance achat
+        const vigilanceHtml = gift.vigilance ? `
+          <div class="rounded-xl bg-amber-50 border border-amber-300/90 p-3 flex items-start gap-2.5">
+            <svg class="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+            </svg>
+            <div class="text-xs text-amber-950 leading-relaxed">
+              <strong class="block text-[11px] uppercase tracking-wide text-amber-800 mb-0.5">Point de vigilance achat</strong>
+              ${escapeHTML(gift.vigilance)}
+            </div>
+          </div>
+        ` : "";
+
+        // Liste des liens marchands
+        const linksHtml = `
+          <div class="space-y-1.5">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-stone-400">Liens marchands & comparateurs</p>
+            <div class="grid grid-cols-1 gap-1.5">
+              ${gift.links.map((link) => `
+                <a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer"
+                   class="group flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-ivory hover:bg-bordeaux-50 border border-stone-200 hover:border-bordeaux-200 transition text-xs font-medium text-stone-800 hover:text-bordeaux-800">
+                  <span class="leading-snug">${escapeHTML(link.label)}</span>
+                  <svg class="w-3.5 h-3.5 text-stone-400 group-hover:text-bordeaux-600 flex-shrink-0 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </a>
+              `).join("")}
+            </div>
+          </div>
+        `;
+
+        // Pied de carte (masqué en Mode Anti-Spoiler)
+        let footerHtml = "";
+        if (!state.antiSpoiler) {
+          if (reserved) {
+            const byName = escapeHTML(resData.by || "un proche");
+            footerHtml = `
+              <div class="mt-auto pt-3.5 border-t border-stone-100">
+                <div class="rounded-xl bg-sapin-50 border border-sapin-200 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 text-sapin-700 font-semibold text-xs sm:text-sm min-w-0">
+                    <svg class="w-4 h-4 text-sapin-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 13l4 4L19 7"/>
+                    </svg>
+                    <span class="truncate">Réservé par ${byName}</span>
+                  </div>
+                  <button type="button" data-cancel-id="${gift.id}" class="btn-cancel-gift px-2.5 py-1 rounded-lg bg-white hover:bg-bordeaux-50 border border-stone-200 hover:border-bordeaux-200 text-stone-600 hover:text-bordeaux-700 text-xs font-semibold transition flex-shrink-0">
+                    Annuler
+                  </button>
+                </div>
+              </div>
+            `;
+          } else {
+            footerHtml = `
+              <div class="mt-auto pt-3.5 border-t border-stone-100">
+                <button type="button" data-reserve-id="${gift.id}" class="btn-reserve-gift w-full py-2.5 px-4 rounded-xl bg-bordeaux-600 hover:bg-bordeaux-700 text-white font-semibold text-sm shadow-xs transition active:scale-[0.99] flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>
+                  </svg>
+                  <span>Je réserve ce cadeau</span>
+                </button>
+              </div>
+            `;
+          }
+        }
+
+        // Bandeau discret en haut de carte si réservé
+        const reservedBanner = reserved ? `
+          <div class="bg-sapin-600 text-white text-[11px] font-semibold px-4 py-1 flex items-center justify-between">
+            <span>Cadeau déjà réservé</span>
+            <span class="text-sapin-100">${escapeHTML(resData.by || "")}</span>
+          </div>
+        ` : "";
+
+        return `
+          <article class="bg-white rounded-2xl border ${reserved ? "border-sapin-200" : "border-stone-200"} shadow-xs overflow-hidden flex flex-col transition hover:shadow-md">
+            ${reservedBanner}
+            <div class="p-5 flex flex-col gap-3.5 flex-1 ${reserved ? "opacity-80" : ""}">
+              <!-- En-tête de carte -->
+              <div class="flex items-start gap-3">
+                <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 ${reserved ? "bg-sapin-50 text-sapin-600" : "bg-bordeaux-50 text-bordeaux-600"}">
+                  ${getGiftIcon(gift.icon)}
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                    <span class="px-2 py-0.5 rounded-md bg-stone-100 text-stone-600 text-[11px] font-semibold">
+                      ${escapeHTML(gift.category)}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-md bg-gold-50 border border-gold-200 text-stone-900 text-xs font-bold">
+                      ${escapeHTML(gift.priceDisplay)}
+                    </span>
+                  </div>
+                  <h3 class="font-serif text-base sm:text-lg font-bold text-stone-900 leading-snug">
+                    ${escapeHTML(gift.title)}
+                  </h3>
+                </div>
+              </div>
+
+              <!-- Description -->
+              <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                ${escapeHTML(gift.description)}
+              </p>
+
+              <!-- Options éventuelles -->
+              ${optionsHtml}
+
+              <!-- Point de vigilance éventuel -->
+              ${vigilanceHtml}
+
+              <!-- Liens marchands -->
+              ${linksHtml}
+
+              <!-- Pied de carte réservation -->
+              ${footerHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      // Attacher les écouteurs sur les boutons Réserver et Annuler
+      grid.querySelectorAll(".btn-reserve-gift").forEach((btn) => {
+        btn.addEventListener("click", () => openReserveModal(btn.dataset.reserveId));
+      });
+      grid.querySelectorAll(".btn-cancel-gift").forEach((btn) => {
+        btn.addEventListener("click", () => openCancelModal(btn.dataset.cancelId));
+      });
+    }
+
+    function renderAll() {
+      renderAntiSpoilerUI();
+      renderCounter();
+      renderGifts();
+    }
+
+    // =========================================================================
+    // 9. GESTION DES MODALES (SANS alert() NI confirm())
+    // =========================================================================
+    function openModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      el.classList.remove("hidden");
+      el.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (!el) return;
+      el.classList.add("hidden");
+      el.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function openReserveModal(giftId) {
+      const gift = GIFTS.find((g) => g.id === giftId);
+      if (!gift) return;
+
+      document.getElementById("reserve-gift-id").value = gift.id;
+      document.getElementById("reserve-gift-label").textContent = gift.title;
+      document.getElementById("reserve-by-input").value = "";
+      document.getElementById("reserve-pin-input").value = "";
+
+      const errEl = document.getElementById("reserve-error-msg");
+      errEl.textContent = "";
+      errEl.classList.add("hidden");
+
+      openModal("modal-reserve");
+      setTimeout(() => document.getElementById("reserve-by-input").focus(), 60);
+    }
+
+    function openCancelModal(giftId) {
+      const gift = GIFTS.find((g) => g.id === giftId);
+      const resData = state.reservations[giftId];
+      if (!gift || !resData || !resData.reserved) return;
+
+      document.getElementById("cancel-gift-id").value = gift.id;
+      document.getElementById("cancel-gift-label").textContent = gift.title;
+
+      const hasPin = typeof resData.pin === "string" && resData.pin.trim() !== "";
+      const infoText = document.getElementById("cancel-info-text");
+      const pinWrapper = document.getElementById("cancel-pin-wrapper");
+      const pinInput = document.getElementById("cancel-pin-input");
+      const errEl = document.getElementById("cancel-error-msg");
+
+      errEl.textContent = "";
+      errEl.classList.add("hidden");
+      pinInput.value = "";
+
+      if (hasPin) {
+        infoText.innerHTML = `Ce cadeau est actuellement réservé par <strong class="text-stone-900">${escapeHTML(resData.by)}</strong> et protégé par un code PIN.`;
+        pinWrapper.classList.remove("hidden");
+        pinInput.required = true;
+      } else {
+        infoText.innerHTML = `Ce cadeau est actuellement réservé par <strong class="text-stone-900">${escapeHTML(resData.by)}</strong>. Confirmez-vous vouloir annuler cette réservation et le rendre à nouveau disponible ?`;
+        pinWrapper.classList.add("hidden");
+        pinInput.required = false;
+      }
+
+      openModal("modal-cancel");
+      if (hasPin) {
+        setTimeout(() => pinInput.focus(), 60);
+      }
+    }
+
+    // =========================================================================
+    // 10. ÉVÉNEMENTS UTILISATEUR
+    // =========================================================================
+
+    // Fermeture des modales (boutons, clic extérieur, touche Échap)
+    document.querySelectorAll("[data-close-modal]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+
+    ["modal-howto", "modal-reserve", "modal-cancel"].forEach((id) => {
+      const modal = document.getElementById(id);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal(id);
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal("modal-howto");
+        closeModal("modal-reserve");
+        closeModal("modal-cancel");
+      }
+    });
+
+    // Ouvrir la modale « Comment offrir ? »
+    document.getElementById("btn-open-howto").addEventListener("click", () => openModal("modal-howto"));
+
+    // Encart astuce frais de port repliable
+    document.getElementById("btn-toggle-shipping").addEventListener("click", (e) => {
+      const content = document.getElementById("shipping-content");
+      const chevron = document.getElementById("shipping-chevron");
+      const isHidden = content.classList.toggle("hidden");
+      chevron.classList.toggle("rotate-180", !isHidden);
+      e.currentTarget.setAttribute("aria-expanded", String(!isHidden));
+    });
+
+    // Switch Mode Anti-Spoiler
+    document.getElementById("anti-spoiler-toggle").addEventListener("change", (e) => {
+      state.antiSpoiler = e.target.checked;
+      renderAll();
+      showToast(state.antiSpoiler ? "Mode Anti-Spoiler activé" : "Mode Famille activé");
+    });
+
+    // Filtre Disponibles uniquement
+    document.getElementById("filter-available").addEventListener("change", (e) => {
+      state.onlyAvailable = e.target.checked;
+      renderGifts();
+    });
+
+    // Tri
+    document.getElementById("sort-select").addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderGifts();
+    });
+
+    // Réinitialiser les filtres
+    document.getElementById("btn-reset-filters").addEventListener("click", () => {
+      state.category = "Tous";
+      state.onlyAvailable = false;
+      state.sort = "default";
+      document.getElementById("filter-available").checked = false;
+      document.getElementById("sort-select").value = "default";
+      renderCategoryPills();
+      renderGifts();
+    });
+
+    // Soumission du formulaire de réservation
+    document.getElementById("form-reserve").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const giftId = document.getElementById("reserve-gift-id").value;
+      const prenom = document.getElementById("reserve-by-input").value.trim();
+      const pin = document.getElementById("reserve-pin-input").value.trim();
+      const errEl = document.getElementById("reserve-error-msg");
+      const submitBtn = document.getElementById("btn-confirm-reserve");
+
+      errEl.classList.add("hidden");
+
+      if (!prenom) {
+        errEl.textContent = "Merci d'indiquer votre prénom.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Enregistrement...";
+
+      try {
+        await reserveGiftInFirestore(giftId, prenom, pin);
+        closeModal("modal-reserve");
+        showToast(`Merci ${prenom.slice(0, 40)} ! Le cadeau est réservé.`);
+      } catch (error) {
+        console.error("Erreur lors de la réservation :", error);
+        if (error && error.code === "permission-denied") {
+          errEl.textContent = "Erreur d'accès Firestore : vérifiez que les règles de sécurité sont bien publiées.";
+          setSyncStatus("error", "Erreur d'accès Firestore : vérifiez que les règles de sécurité sont bien publiées.");
+        } else {
+          errEl.textContent = "Impossible d'enregistrer la réservation. Vérifiez votre connexion.";
+        }
+        errEl.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Confirmer la réservation";
+      }
+    });
+
+    // Soumission du formulaire d'annulation (avec vérification exacte du PIN)
+    document.getElementById("form-cancel").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const giftId = document.getElementById("cancel-gift-id").value;
+      const resData = state.reservations[giftId];
+      const pinInput = document.getElementById("cancel-pin-input").value.trim();
+      const errEl = document.getElementById("cancel-error-msg");
+      const submitBtn = document.getElementById("btn-confirm-cancel");
+
+      errEl.classList.add("hidden");
+
+      if (!resData || !resData.reserved) {
+        closeModal("modal-cancel");
+        return;
+      }
+
+      // Vérification stricte du PIN si enregistré
+      const storedPin = typeof resData.pin === "string" ? resData.pin : "";
+      if (storedPin !== "" && pinInput !== storedPin) {
+        errEl.textContent = "Code PIN incorrect. Veuillez saisir exactement le code défini lors de la réservation.";
+        errEl.classList.remove("hidden");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Annulation...";
+
+      try {
+        await cancelGiftInFirestore(giftId);
+        closeModal("modal-cancel");
+        showToast("Réservation annulée : le cadeau est de nouveau disponible.");
+      } catch (error) {
+        console.error("Erreur lors de l'annulation :", error);
+        if (error && error.code === "permission-denied") {
+          errEl.textContent = "Erreur d'accès Firestore : vérifiez que les règles de sécurité sont bien publiées.";
+          setSyncStatus("error", "Erreur d'accès Firestore : vérifiez que les règles de sécurité sont bien publiées.");
+        } else {
+          errEl.textContent = "Impossible d'annuler la réservation. Vérifiez votre connexion.";
+        }
+        errEl.classList.remove("hidden");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Libérer ce cadeau";
+      }
+    });
+
+    // =========================================================================
+    // 11. INITIALISATION AU CHARGEMENT
+    // =========================================================================
+    renderCategoryPills();
+    renderAll();
+    startRealtimeSync();
+  </script>
+</body>
+</html>
